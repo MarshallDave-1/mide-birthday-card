@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mide, With Love From Ella</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,107,129,0.4); }
+      50% { box-shadow: 0 0 60px rgba(255,107,129,0.8); }
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110%) rotate(720deg); opacity: 0; }
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes particle-burst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    @keyframes scale-pop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,107,129,0.4), inset 0 0 20px rgba(255,215,0,0.2); }
+      50% { box-shadow: 0 0 80px rgba(255,107,129,1), inset 0 0 40px rgba(255,215,0,0.5); }
+    }
+    .float { animation: float 3s ease-in-out infinite; }
+    .pulse-glow { animation: glow-pulse 1.5s ease-in-out infinite; }
+    .heart-fall { animation: fall linear forwards; }
+    .reveal { animation: reveal 0.8s ease-out forwards; }
+    .shimmer-text {
+      background: linear-gradient(90deg, #ff6b81, #ffd700, #ff6b81);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    .particle-burst { animation: particle-burst 1s ease-out forwards; }
+    .scale-pop { animation: scale-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .stagger-1 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.5s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.8s; opacity: 0; }
+    .stagger-4 { animation-delay: 1.1s; opacity: 0; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto relative" style="background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 30%, #1a0a2e 60%, #0d0521 100%);"><!-- Falling hearts container -->
+   <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div><!-- Main content -->
+   <div class="relative z-20 flex flex-col items-center justify-center min-h-full px-6 py-12"><!-- Glowing orb -->
+    <div class="pulse-glow w-32 h-32 rounded-full flex items-center justify-center mb-8 reveal stagger-1" style="background: radial-gradient(circle, #ff6b81, #c0392b);"><span class="text-5xl">❤️</span>
+    </div><!-- Names -->
+    <h1 id="heading" class="text-center reveal stagger-2" style="font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: #fff;">For Mide</h1>
+    <p class="text-pink-300 text-lg mt-2 tracking-widest uppercase reveal stagger-2" style="font-family: 'Cormorant Garamond', serif;">With Love From Ella 💌</p><!-- Love card -->
+    <div class="mt-10 max-w-lg w-full rounded-3xl p-8 reveal stagger-3 relative overflow-hidden" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,107,129,0.3);">
+     <div class="absolute top-0 left-0 w-full h-1" style="background: linear-gradient(90deg, transparent, #ff6b81, #ffd700, #ff6b81, transparent);"></div>
+     <p id="love-message" class="text-center text-xl leading-relaxed" style="font-family: 'Cormorant Garamond', serif; color: #f0d0d8;">Mide, you are the light of my world. Every moment with you feels like a beautiful dream. This celebration of you is to show how much you mean to me. Forever yours, Ella 💕</p>
+    </div><!-- Interactive button --> <button id="love-btn" onclick="burstHearts()" class="mt-10 px-8 py-4 rounded-full text-white font-bold text-lg transition-all duration-300 hover:scale-110 active:scale-95 reveal stagger-4 cursor-pointer" style="background: linear-gradient(135deg, #ff6b81, #c0392b); font-family: 'Playfair Display', serif;"> <span class="flex items-center gap-2"> <i data-lucide="heart" style="width:20px;height:20px;"></i> Send Love <i data-lucide="heart" style="width:20px;height:20px;"></i> </span> </button> <!-- Stats -->
+    <div class="mt-12 grid grid-cols-3 gap-6 text-center reveal stagger-4">
+     <div>
+      <div class="text-3xl font-bold shimmer-text" style="font-family:'Playfair Display',serif;">
+       ∞
+      </div>
+      <div class="text-pink-300 text-sm mt-1" style="font-family:'Cormorant Garamond',serif;">
+       Love Level
+      </div>
+     </div>
+     <div>
+      <div class="text-3xl font-bold shimmer-text" style="font-family:'Playfair Display',serif;">
+       💯
+      </div>
+      <div class="text-pink-300 text-sm mt-1" style="font-family:'Cormorant Garamond',serif;">
+       Chemistry
+      </div>
+     </div>
+     <div>
+      <div class="text-3xl font-bold shimmer-text" style="font-family:'Playfair Display',serif;">
+       🔥
+      </div>
+      <div class="text-pink-300 text-sm mt-1" style="font-family:'Cormorant Garamond',serif;">
+       Bond
+      </div>
+     </div>
+    </div>
+    <p class="mt-12 text-pink-400/60 text-sm" style="font-family:'Cormorant Garamond',serif;">Made with endless love for Mide 💗 ~ Ella</p>
+   </div>
+  </div>
+  <script>
+  const defaultConfig = {
+    heading_text: "For Mide",
+    love_message: "Mide, you are the light of my world. Every moment with you feels like a beautiful dream. This celebration of you is to show how much you mean to me. Forever yours, Ella 💕",
+    primary_color: "#1a0a2e",
+    accent_color: "#ff6b81",
+    text_color: "#f0d0d8",
+    font_family: "Playfair Display",
+    font_size: 16
+  };
+
+  // Create audio context for soothing sounds
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  
+  function playHeartSound() {
+    const now = audioContext.currentTime;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.type = 'sine';
+    
+    // Soft, gentle heart sound
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.02, now + 0.8);
+    
+    osc.frequency.setValueAtTime(400, now);
+    osc.frequency.linearRampToValueAtTime(350, now + 0.4);
+    osc.frequency.linearRampToValueAtTime(320, now + 0.8);
+    
+    osc.start(now);
+    osc.stop(now + 0.8);
+  }
+
+  function playMagicSound() {
+    const now = audioContext.currentTime;
+    // Gentle ascending chime
+    const notes = [330, 392, 440, 494]; // E, G, A, B notes
+    
+    notes.forEach((freq, i) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.type = 'sine';
+      
+      const startTime = now + (i * 0.15);
+      gain.gain.setValueAtTime(0.12, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.8);
+      
+      osc.frequency.setValueAtTime(freq, startTime);
+      
+      osc.start(startTime);
+      osc.stop(startTime + 0.8);
+    });
+  }
+
+  function playBurstSound() {
+    const now = audioContext.currentTime;
+    // Beautiful harmonious chord burst - C Major chord
+    const frequencies = [262, 330, 392, 523]; // C, E, G, C (octave)
+    
+    frequencies.forEach((freq, i) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.type = 'sine';
+      
+      const startTime = now + (i * 0.05);
+      
+      gain.gain.setValueAtTime(0.18, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, startTime + 1.2);
+      
+      osc.frequency.setValueAtTime(freq, startTime);
+      osc.frequency.linearRampToValueAtTime(freq * 0.98, startTime + 1.2);
+      
+      osc.start(startTime);
+      osc.stop(startTime + 1.2);
+    });
+  }
+
+  function applyConfig(config) {
+    document.getElementById('heading').textContent = config.heading_text || defaultConfig.heading_text;
+    document.getElementById('love-message').textContent = config.love_message || defaultConfig.love_message;
+    const font = config.font_family || defaultConfig.font_family;
+    document.getElementById('heading').style.fontFamily = `${font}, serif`;
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }},
+        { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }},
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }}
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }},
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }}
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["heading_text", config.heading_text || defaultConfig.heading_text],
+      ["love_message", config.love_message || defaultConfig.love_message]
+    ])
+  });
+
+  // Enhanced heart burst effect with particle explosions
+  function burstHearts() {
+    playBurstSound();
+    const container = document.getElementById('hearts-container');
+    const emojis = ['❤️','💕','💖','💗','💘','💝','🌹','✨','💫','⭐'];
+    
+    // Main falling hearts
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.className = 'heart-fall absolute text-2xl';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.top = '-5%';
+      heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+      heart.style.animationDelay = Math.random() * 0.5 + 's';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    // Particle burst effect from center
+    for (let i = 0; i < 25; i++) {
+      const particle = document.createElement('div');
+      particle.textContent = ['✨', '💫', '⭐'][Math.floor(Math.random() * 3)];
+      particle.className = 'particle-burst absolute text-xl';
+      particle.style.left = '50%';
+      particle.style.top = '50%';
+      
+      const angle = (i / 25) * Math.PI * 2;
+      const distance = 150 + Math.random() * 100;
+      const tx = Math.cos(angle) * distance;
+      const ty = Math.sin(angle) * distance;
+      
+      particle.style.setProperty('--tx', tx + 'px');
+      particle.style.setProperty('--ty', ty + 'px');
+      particle.style.animationDuration = '1s';
+      
+      container.appendChild(particle);
+      setTimeout(() => particle.remove(), 1000);
+    }
+  }
+
+  // Floating hearts with ambient sound
+  setInterval(() => {
+    playHeartSound();
+    const container = document.getElementById('hearts-container');
+    const heart = document.createElement('div');
+    heart.textContent = '💗';
+    heart.className = 'heart-fall absolute text-lg';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.top = '-5%';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 2000);
+
+  // Play magic sound on page load
+  setTimeout(() => {
+    playMagicSound();
+  }, 800);
+
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f72665214f971ed',t:'MTc3ODAxMTk0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
